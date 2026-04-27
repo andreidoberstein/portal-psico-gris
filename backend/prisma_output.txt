@@ -1,0 +1,1 @@
+Failed to import config file as TypeScript from "C:\dev\gris-rolim-landing\backend\prisma.config.ts". Error: TypeError: (0 , _config2.env) is not a function
