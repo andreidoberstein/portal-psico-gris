@@ -77,6 +77,15 @@ export class DashboardService {
       orderBy: { date: 'asc' }
     });
 
+    // 7. Birthdays of the Month
+    const currentMonth = now.getMonth() + 1;
+    const birthdays = await this.prisma.$queryRaw`
+      SELECT id, name, "birthDate"
+      FROM "Patient"
+      WHERE EXTRACT(MONTH FROM "birthDate") = ${currentMonth}
+      ORDER BY EXTRACT(DAY FROM "birthDate") ASC
+    ` as any[];
+
     const quotes = [
       "A cura é um processo, não um destino.",
       "Onde há escuta, há transformação.",
@@ -123,6 +132,12 @@ export class DashboardService {
         patientName: a.patient.name,
         typeLabel: a.type === 'ONLINE' ? 'Terapia Individual (Online)' : 'Terapia Individual (Presencial)',
         duration: `${a.duration} min`
+      })),
+      upcomingBirthdays: birthdays.map(p => ({
+        id: p.id,
+        name: p.name,
+        date: p.birthDate,
+        day: new Date(p.birthDate).getDate()
       }))
     };
   }

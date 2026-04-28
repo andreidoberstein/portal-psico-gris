@@ -25,6 +25,7 @@ model Patient {
   city         String?
   state        String        @default("RS")
   age          Int?
+  birthDate    DateTime?
   serviceType  String        @default("PRESENCIAL") // PRESENCIAL, ONLINE
   servicePlan  String        @default("WEEKLY") // WEEKLY, BIWEEKLY, MONTHLY
   status       String        @default("ACTIVE")

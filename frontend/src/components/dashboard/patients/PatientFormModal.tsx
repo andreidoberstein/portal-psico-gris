@@ -13,6 +13,7 @@ export type Patient = {
   serviceType: string;
   servicePlan: string;
   status: string;
+  birthDate: string | null;
   createdAt: string;
   _count?: {
     appointments: number;
@@ -41,6 +42,7 @@ export function PatientFormModal({
     city: "",
     state: "RS",
     age: "",
+    birthDate: "",
     serviceType: "PRESENCIAL",
     servicePlan: "WEEKLY",
   });
@@ -55,6 +57,7 @@ export function PatientFormModal({
           city: patientToEdit.city || "",
           state: patientToEdit.state || "RS",
           age: patientToEdit.age?.toString() || "",
+          birthDate: patientToEdit.birthDate ? new Date(patientToEdit.birthDate).toISOString().split('T')[0] : "",
           serviceType: patientToEdit.serviceType || "PRESENCIAL",
           servicePlan: patientToEdit.servicePlan || "WEEKLY",
         });
@@ -66,6 +69,7 @@ export function PatientFormModal({
           city: "",
           state: "RS",
           age: "",
+          birthDate: "",
           serviceType: "PRESENCIAL",
           servicePlan: "WEEKLY",
         });
@@ -103,6 +107,7 @@ export function PatientFormModal({
         ...formData,
         email: formData.email || null,
         age: formData.age ? parseInt(formData.age) : null,
+        birthDate: formData.birthDate ? new Date(formData.birthDate).toISOString() : null,
       };
 
       let result;
@@ -198,6 +203,17 @@ export function PatientFormModal({
                   value={formData.age}
                   onChange={(e) => setFormData({...formData, age: e.target.value})}
                   placeholder="Ex: 28"
+                  className="w-full px-6 py-4 rounded-2xl border border-dusty-rose/20 bg-cream/20 focus:outline-none focus:ring-2 focus:ring-taupe-light/50 transition-all text-taupe-dark font-medium"
+                />
+              </div>
+              
+              {/* Data de Nascimento */}
+              <div className="md:col-span-1">
+                <label className="block text-xs font-bold uppercase tracking-widest text-taupe-dark/60 mb-2 ml-1">Data de Nascimento</label>
+                <input 
+                  type="date" 
+                  value={formData.birthDate}
+                  onChange={(e) => setFormData({...formData, birthDate: e.target.value})}
                   className="w-full px-6 py-4 rounded-2xl border border-dusty-rose/20 bg-cream/20 focus:outline-none focus:ring-2 focus:ring-taupe-light/50 transition-all text-taupe-dark font-medium"
                 />
               </div>

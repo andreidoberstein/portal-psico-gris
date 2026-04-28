@@ -13,6 +13,7 @@ type PatientDetails = {
   serviceType: string;
   servicePlan: string;
   status: string;
+  birthDate: string | null;
   createdAt: string;
   appointments: (Appointment & { status: string })[];
 };
@@ -115,6 +116,18 @@ export function PatientDetailsModal({ isOpen, onClose, patient }: PatientDetails
                   </div>
                   <span className="text-sm font-medium">{patient.age || '--'} anos</span>
                 </div>
+
+                {patient.birthDate && (
+                  <div className="flex items-center space-x-3 text-taupe-dark">
+                    <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                      <Calendar size={14} className="text-pink-400" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-[10px] text-taupe-dark/40 uppercase font-bold tracking-tighter">Nascimento</span>
+                      <span className="text-sm font-medium">{formatDate(patient.birthDate)}</span>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-center space-x-3 text-taupe-dark">
                   <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">

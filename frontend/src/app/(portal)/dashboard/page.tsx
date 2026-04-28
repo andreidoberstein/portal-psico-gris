@@ -53,6 +53,12 @@ type DashboardMetrics = {
     typeLabel: string;
     duration: string;
   }[];
+  upcomingBirthdays: {
+    id: string;
+    name: string;
+    date: string;
+    day: number;
+  }[];
 };
 
 type QuickNote = {
@@ -346,7 +352,35 @@ export default function DashboardHome() {
                    </div>
                  )}
               </div>
-           </div>
+            </div>
+            
+            {/* Aniversariantes do Mês */}
+            <div className="bg-white p-6 rounded-[2rem] border border-dusty-rose/20 space-y-4">
+               <div className="flex justify-between items-center">
+                  <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-taupe-text/40">Aniversariantes do Mês</h3>
+                  <Calendar size={12} className="text-pink-400" />
+               </div>
+               <div className="space-y-3">
+                  {metrics.upcomingBirthdays?.map(bday => (
+                    <div key={bday.id} className="flex items-center justify-between p-3 bg-pink-50/30 rounded-xl border border-pink-100/50">
+                       <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-600">
+                             {bday.day}
+                          </div>
+                          <span className="text-xs font-bold text-taupe-dark">{bday.name}</span>
+                       </div>
+                       <div className="text-pink-500">
+                          <Sparkles size={14} />
+                       </div>
+                    </div>
+                  ))}
+                  {(!metrics.upcomingBirthdays || metrics.upcomingBirthdays.length === 0) && (
+                    <div className="text-center py-4 border border-dashed border-taupe-dark/10 rounded-xl">
+                       <p className="text-[10px] font-bold uppercase text-taupe-text/20">Sem aniversariantes</p>
+                    </div>
+                  )}
+               </div>
+            </div>
 
            {/* Insight do Dia (Acolhida) */}
            <div className="bg-taupe-dark p-8 rounded-[2rem] shadow-xl text-white relative overflow-hidden group">
